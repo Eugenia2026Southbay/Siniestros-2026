@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SINIESTROS (CONTENEDORES) 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        }
+        body { 
+            background-color: #f8fafc; 
+        }
+        .table-sticky-header th { 
+            position: sticky; 
+            top: 0; 
+            z-index: 10; 
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen pb-12">
+
+    <!-- Header Navigation -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-[96rem] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+            <div class="flex items-center space-x-3">
+                <div class="bg-slate-900 text-white p-2 rounded-xl shadow-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m-8-10l8 4m0 0v10m0-10L4 7"></path></svg>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">SINIESTROS (CONTENEDORES) 2026</h1>
+                    <p class="text-xs text-slate-500 font-medium">Control de Afectación, Estadía Defiba y Coberturas</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-3">
+                <span class="text-xs text-slate-700 bg-slate-100 px-3 py-1.5 rounded-lg font-semibold border border-slate-200 flex items-center gap-1.5">
+                    13 Contenedores (15 Embarques)
+                </span>
+                <button onclick="window.print()" class="text-xs text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition font-semibold flex items-center gap-1.5 border border-slate-200">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                    Imprimir
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-[96rem] mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+
+        <!-- 4-Step Executive Summary Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+            
+            <!-- PASO 1: Carga Importada -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between hover:border-slate-300 transition">
+                <div>
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="bg-slate-100 text-slate-700 text-[10px] font-extrabold px-2.5 py-1 rounded uppercase tracking-wider">1. Carga Importada</span>
+                    </div>
+                    <p class="text-3xl font-black text-slate-900 tracking-tight mt-2">80.050 <span class="text-xs font-normal text-slate-500">u.</span></p>
+                    <p class="text-xs text-slate-500 font-medium mt-1">13 Contenedores totales</p>
+                </div>
+                <div class="flex items-center justify-between text-xs text-slate-600 font-medium mt-4 pt-3 border-t border-slate-100">
+                    <span>Valor Carga (FOB):</span>
+                    <strong class="text-slate-900 font-bold">USD 2.067.839,66</strong>
+                </div>
+            </div>
+
+            <!-- PASO 2: Unidades Afectadas -->
+            <div class="bg-amber-50/50 p-5 rounded-2xl border border-amber-200/80 shadow-sm flex flex-col justify-between hover:border-amber-300 transition">
+                <div>
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="bg-amber-100 text-amber-900 text-[10px] font-extrabold px-2.5 py-1 rounded uppercase tracking-wider">2. Unidades Afectadas</span>
+                    </div>
+                    <div class="flex items-baseline gap-2 mt-2">
+                        <p class="text-3xl font-black text-slate-900 tracking-tight">7.517 <span class="text-xs font-normal text-slate-500">u.</span></p>
+                        <span class="text-xs font-bold text-amber-900 bg-amber-200/80 px-2 py-0.5 rounded-full">9,4%</span>
+                    </div>
+                    <p class="text-xs text-amber-800 font-medium mt-1">Total merma registrada</p>
+                </div>
+                <div class="flex items-center justify-between text-xs text-amber-900 font-medium mt-4 pt-3 border-t border-amber-200/60">
+                    <span>Incidencia:</span>
+                    <strong class="font-bold">15 de 15 embarques</strong>
+                </div>
+            </div>
+
+            <!-- PASO 3: Recupero Seguro -->
+            <div class="bg-emerald-50/50 p-5 rounded-2xl border border-emerald-200/80 shadow-sm flex flex-col justify-between hover:border-emerald-300 transition">
+                <div>
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="bg-emerald-100 text-emerald-900 text-[10px] font-extrabold px-2.5 py-1 rounded uppercase tracking-wider">3. Recupero Seguro</span>
+                    </div>
+                    <p class="text-3xl font-black text-emerald-700 tracking-tight mt-2">USD 58.818,37</p>
+                    <p class="text-xs text-emerald-800 font-medium mt-1">Valor Asegurado (FOB + Fletes + Gastos + BI)</p>
+                </div>
+                <div class="flex items-center justify-between text-xs text-emerald-900 font-medium mt-4 pt-3 border-t border-emerald-200/60">
+                    <span>2.170 u. recupero</span>
+                    <span class="font-bold bg-emerald-100 px-2 py-0.5 rounded text-[11px]">4 casos</span>
+                </div>
+            </div>
+
+            <!-- PASO 4: Pérdida Sin Cobertura -->
+            <div class="bg-rose-50/50 p-5 rounded-2xl border border-rose-200/80 shadow-sm flex flex-col justify-between hover:border-rose-300 transition">
+                <div>
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="bg-rose-100 text-rose-900 text-[10px] font-extrabold px-2.5 py-1 rounded uppercase tracking-wider">4. Pérdida Sin Cobertura</span>
+                    </div>
+                    <p class="text-3xl font-black text-rose-700 tracking-tight mt-2">USD 125.864,85</p>
+                    <p class="text-xs text-rose-800 font-medium mt-1">Impacto costo directo (Valor FOB Base)</p>
+                </div>
+                <div class="flex items-center justify-between text-xs text-rose-900 font-medium mt-4 pt-3 border-t border-rose-200/60">
+                    <span>5.347 u. no cubiertas</span>
+                    <span class="font-bold bg-rose-100 px-2 py-0.5 rounded text-[11px]">11 casos</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Charts Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex justify-between items-center mb-4">
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-sm">Unidades Totales vs Afectadas por Naviera</h3>
+                        <p class="text-xs text-slate-500">Volumen comparativo por Línea Carrier</p>
+                    </div>
+                </div>
+                <div class="h-64">
+                    <canvas id="carrierChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <h3 class="font-bold text-slate-900 text-sm mb-1">Distribución del Seguro</h3>
+                    <p class="text-xs text-slate-500 mb-4">Estado de los reclamos sobre unidades afectadas</p>
+                    <div class="h-44 relative flex justify-center items-center">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                </div>
+                <div class="space-y-2 mt-4 pt-4 border-t border-slate-100 text-xs font-medium">
+                    <div class="flex justify-between items-center">
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> +120 días Defiba</span>
+                        <strong class="text-slate-800">5.039 u. (67,0%)</strong>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Aprobado / Recupero</span>
+                        <strong class="text-slate-800">2.170 u. (28,9%)</strong>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Bajo Volumen</span>
+                        <strong class="text-slate-800">308 u. (4,1%)</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Data Table with Valuation Criteria Info Banner -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <h3 class="font-bold text-slate-900 text-sm">Detalle Individual de Operaciones</h3>
+                    <p class="text-xs text-slate-500">Desglose de embarques, liquidaciones de seguro e impacto directo</p>
+                </div>
+                <div class="relative w-full sm:w-80">
+                    <input type="text" id="tableSearch" onkeyup="filterTable()" placeholder="Buscar Ref, ETA, Contenedor, Carrier, BOL..." class="w-full text-xs border border-slate-200 pl-3 pr-3 py-2 rounded-lg focus:outline-none focus:border-slate-400 font-medium">
+                </div>
+            </div>
+
+            <!-- Valuation Clarification Banner -->
+            <div class="mx-5 my-4 bg-sky-50/80 border border-sky-200/80 rounded-xl p-3.5 flex items-start gap-3 text-xs text-sky-950">
+                <div class="p-1 bg-sky-100 rounded-lg text-sky-700 shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <div class="leading-relaxed">
+                    <strong class="font-bold text-sky-900">Nota de Valuación:</strong> La <span class="font-semibold text-rose-800">Pérdida</span> se mide a costo <strong>FOB Base</strong> y el <span class="font-semibold text-emerald-800">Recupero</span> a <strong>Valor Asegurado Póliza</strong> (incluye fletes, gastos y BI).
+                </div>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-xs text-left border-collapse" id="dataTable">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700 font-bold text-[11px] uppercase tracking-wider border-b border-slate-200 whitespace-nowrap table-sticky-header">
+                            <th class="p-3 border-r border-slate-200">Referencia interna</th>
+                            <th class="p-3 border-r border-slate-200">ETA</th>
+                            <th class="p-3 text-right border-r border-slate-200">FOB Total</th>
+                            <th class="p-3 border-r border-slate-200">Ingreso Exolog.</th>
+                            <th class="p-3 text-center border-r border-slate-200">Días Defiba</th>
+                            <th class="p-3 text-right border-r border-slate-200">Unidades totales</th>
+                            <th class="p-3 text-right border-r border-slate-200">Unidades afectadas</th>
+                            <th class="p-3 text-right border-r border-slate-200">FOB unitario</th>
+                            <th class="p-3 text-right border-r border-slate-200 bg-rose-50 text-rose-900 font-extrabold">Pérdida (FOB Base)</th>
+                            <th class="p-3 text-center border-r border-slate-200 bg-emerald-100/90 text-emerald-950 font-extrabold">Recupero (Valor Asegurado)</th>
+                            <th class="p-3 border-r border-slate-200">MBU</th>
+                            <th class="p-3 border-r border-slate-200">Contenedor</th>
+                            <th class="p-3 border-r border-slate-200">Carrier</th>
+                            <th class="p-3 border-r border-slate-200">BOL</th>
+                            <th class="p-3 font-extrabold min-w-[280px]">Comentario</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-700 font-medium whitespace-nowrap" id="tableBody">
+                        <!-- Populated dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        const data = [
+            { ref: "6315-FB0", eta: "14/02/26", fob: 120605.01, ingreso: "09/03/26", dias: 17, uTot: 6229, uAfect: 1014, unit: 19.36, perdida: 0, recuperoVal: 21772.23, mbu: "Footwear", cnt: "TCKU7647854", carrier: "MAERSK", bol: "MAEU265250320", com: "Aprobado Siniestro - Pendiente cobro", statusType: "aprobado" },
+            { ref: "6016-FA0", eta: "07/10/25", fob: 209175.72, ingreso: "19/03/26", dias: 155, uTot: 7976, uAfect: 460, unit: 26.23, perdida: 12063.80, recuperoVal: 0, mbu: "Footwear", cnt: "MRSU8514147", carrier: "MAERSK", bol: "MAEUJKT011978", com: "No cubre el seguro por +120 dias en Defiba", statusType: "defiba" },
+            { ref: "6350-FB0", eta: "21/03/26", fob: 56017.26, ingreso: "27/03/26", dias: 1, uTot: 2886, uAfect: 242, unit: 19.41, perdida: 4697.22, recuperoVal: 0, mbu: "Footwear", cnt: "TCNU2480080", carrier: "MAERSK", bol: "MAEU266468743", com: "Fueron pocas unidades afectadas para abrir un siniestro", statusType: "pocas" },
+            { ref: "6044-FA0", eta: "15/10/25", fob: 87198.33, ingreso: "13/04/26", dias: 172, uTot: 1575, uAfect: 287, unit: 55.36, perdida: 15889.47, recuperoVal: 0, mbu: "Footwear", cnt: "CMAU2591838", carrier: "CMA", bol: "CMDUSHZ7489488", com: "No cubre el seguro por +120 dias en Defiba", statusType: "defiba" },
+            { ref: "6150-AX0", eta: "14/12/25", fob: 2722.72, ingreso: "15/04/26", dias: 117, uTot: 544, uAfect: 33, unit: 5.01, perdida: 0, recuperoVal: 559.05, mbu: "Apparel", cnt: "SUDU7508245", carrier: "MAERSK", bol: "MAEU261081335", com: "Aprobado Siniestro - Pendiente cobro", statusType: "aprobado" },
+            { ref: "6053-AA0", eta: "03/11/25", fob: 130805.28, ingreso: "16/04/26", dias: 160, uTot: 2288, uAfect: 132, unit: 57.17, perdida: 7546.46, recuperoVal: 0, mbu: "Apparel", cnt: "MSKU3229172", carrier: "MAERSK", bol: "MAEU258818535", com: "No cubre el seguro por +120 dias en Defiba", statusType: "defiba" },
+            { ref: "6173-FA0", eta: "15/02/26", fob: 219235.92, ingreso: "22/04/26", dias: 61, uTot: 8880, uAfect: 1086, unit: 24.69, perdida: 0, recuperoVal: 36050.85, mbu: "Footwear", cnt: "MRSU4660307", carrier: "MAERSK", bol: "MAEU261528104", com: "Aprobado Siniestro - Pendiente cobro", statusType: "aprobado" },
+            { ref: "6313-AX0", eta: "02/04/26", fob: 14716.66, ingreso: "29/04/26", dias: 15, uTot: 1489, uAfect: 37, unit: 9.88, perdida: 0, recuperoVal: 436.24, mbu: "Apparel", cnt: "TTNU1116971", carrier: "MAERSK", bol: "MAEU265006619", com: "Aprobado Siniestro - Pendiente cobro", statusType: "aprobado" },
+            { ref: "6382-FA0", eta: "03/05/26", fob: 261304.20, ingreso: "06/07/26", dias: 61, uTot: 6792, uAfect: 66, unit: 38.47, perdida: 2539.18, recuperoVal: 0, mbu: "Footwear", cnt: "MRSU5804590", carrier: "MAERSK", bol: "MAEU265945291", com: "Fueron pocas unidades afectadas para abrir un siniestro", statusType: "pocas" },
+            { ref: "6271-AA0", eta: "13/02/26", fob: 282204.77, ingreso: "07/07/26", dias: 137, uTot: 15271, uAfect: 2047, unit: 18.48, perdida: 37828.12, recuperoVal: 0, mbu: "Apparel", cnt: "SEKU5680250", carrier: "CMA", bol: "CMDUAYN1292515B", com: "No cubre el seguro por +120 dias en Defiba", statusType: "defiba" },
+            { ref: "6255-FA0", eta: "13/02/26", fob: 122456.40, ingreso: "21/07/26", dias: 151, uTot: 3480, uAfect: 582, unit: 35.19, perdida: 20479.78, recuperoVal: 0, mbu: "Footwear", cnt: "CMAU9414665", carrier: "CMA", bol: "CMDUAIS0543435A", com: "No cubre el seguro por +120 dias en Defiba", statusType: "defiba", dup: true },
+            { ref: "6256-AA0", eta: "13/02/26", fob: 89845.96, ingreso: "21/07/26", dias: 151, uTot: 3998, uAfect: 747, unit: 22.47, perdida: 16787.13, recuperoVal: 0, mbu: "Apparel", cnt: "CMAU9414665", carrier: "CMA", bol: "CMDUAIS0543435B", com: "No cubre el seguro por +120 dias en Defiba", statusType: "defiba", dup: true },
+            { ref: "6185-AA0", eta: "15/02/26", fob: 234277.65, ingreso: "11/08/26", dias: 172, uTot: 9102, uAfect: 217, unit: 25.74, perdida: 5585.39, recuperoVal: 0, mbu: "Apparel", cnt: "MRSU8265065", carrier: "MAERSK", bol: "MAEUJKT012215", com: "No cubre el seguro por +120 dias en Defiba", statusType: "defiba", dup: true },
+            { ref: "6186-EA0", eta: "15/02/26", fob: 46631.34, ingreso: "11/08/26", dias: 172, uTot: 3078, uAfect: 453, unit: 15.15, perdida: 6862.90, recuperoVal: 0, mbu: "Equipment", cnt: "MRSU8265065", carrier: "MAERSK", bol: "MAEU261816300", com: "No cubre el seguro por +120 dias en Defiba", statusType: "defiba", dup: true },
+            { ref: "6228-FA0", eta: "05/02/26", fob: 190642.44, ingreso: "13/08/26", dias: 183, uTot: 6462, uAfect: 114, unit: 29.50, perdida: 3363.24, recuperoVal: 0, mbu: "Footwear", cnt: "TGBU9389291", carrier: "MAERSK", bol: "MAEU261778619", com: "No cubre el seguro por +120 dias en Defiba", statusType: "defiba" }
+        ];
+
+        const tbody = document.getElementById('tableBody');
+
+        function renderTable(items) {
+            tbody.innerHTML = '';
+            items.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50/90 transition-colors border-b border-slate-100";
+
+                let diasBadge = `<span class="px-2 py-0.5 rounded ${item.dias > 120 ? 'bg-amber-100 text-amber-800 font-bold' : 'bg-slate-100 text-slate-600'}">${item.dias}</span>`;
+                
+                let cntBadge = item.dup 
+                    ? `<span class="px-2 py-0.5 rounded bg-rose-200 text-rose-950 font-mono text-[11px] font-bold border border-rose-300">${item.cnt}</span>` 
+                    : `<span class="font-mono text-slate-700">${item.cnt}</span>`;
+                
+                let perdidaStr = item.perdida > 0 
+                    ? `USD ${item.perdida.toLocaleString('es-AR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}` 
+                    : '';
+
+                let recuperoCell = item.recuperoVal > 0 
+                    ? `<td class="p-3 text-center bg-emerald-100/90 border-r border-slate-200"><span class="text-emerald-950 font-extrabold font-mono text-xs">USD ${item.recuperoVal.toLocaleString('es-AR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span></td>` 
+                    : `<td class="p-3 text-center border-r border-slate-200"></td>`;
+
+                let comentarioBadge = '';
+                if (item.statusType === "aprobado") {
+                    comentarioBadge = `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-300 font-semibold text-xs shadow-xs">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Aprobado Siniestro - Pendiente cobro
+                    </span>`;
+                } else if (item.statusType === "defiba") {
+                    comentarioBadge = `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-rose-50 text-rose-800 border border-rose-200 font-semibold text-xs">
+                        <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                        No cubre el seguro por +120 dias en Defiba
+                    </span>`;
+                } else if (item.statusType === "pocas") {
+                    comentarioBadge = `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 font-semibold text-xs">
+                        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                        Fueron pocas unidades afectadas para abrir un siniestro
+                    </span>`;
+                } else {
+                    comentarioBadge = `<span class="text-slate-600">${item.com}</span>`;
+                }
+
+                tr.innerHTML = `
+                    <td class="p-3 pl-4 font-semibold text-slate-900 border-r border-slate-100">${item.ref}</td>
+                    <td class="p-3 text-slate-500 border-r border-slate-100">${item.eta}</td>
+                    <td class="p-3 text-right font-medium border-r border-slate-100">USD ${item.fob.toLocaleString('es-AR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+                    <td class="p-3 text-slate-500 border-r border-slate-100">${item.ingreso}</td>
+                    <td class="p-3 text-center border-r border-slate-100">${diasBadge}</td>
+                    <td class="p-3 text-right font-medium border-r border-slate-100">${item.uTot.toLocaleString('es-AR')}</td>
+                    <td class="p-3 text-right font-bold text-amber-700 border-r border-slate-100">${item.uAfect.toLocaleString('es-AR')}</td>
+                    <td class="p-3 text-right font-mono text-slate-600 border-r border-slate-100">USD ${item.unit.toFixed(2).replace('.', ',')}</td>
+                    <td class="p-3 text-right font-mono font-bold border-r border-slate-200 ${item.perdida > 0 ? 'text-rose-700 bg-rose-50/40' : 'text-slate-300'}">${perdidaStr}</td>
+                    ${recuperoCell}
+                    <td class="p-3 border-r border-slate-100"><span class="px-2 py-0.5 bg-slate-100 rounded text-[11px] text-slate-600 font-medium">${item.mbu}</span></td>
+                    <td class="p-3 border-r border-slate-100">${cntBadge}</td>
+                    <td class="p-3 font-semibold text-slate-700 border-r border-slate-100">${item.carrier}</td>
+                    <td class="p-3 font-mono text-slate-500 text-[11px] border-r border-slate-100">${item.bol}</td>
+                    <td class="p-3 pr-4">${comentarioBadge}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function filterTable() {
+            const query = document.getElementById("tableSearch").value.toLowerCase();
+            const filtered = data.filter(d => 
+                d.ref.toLowerCase().includes(query) ||
+                d.eta.toLowerCase().includes(query) ||
+                d.carrier.toLowerCase().includes(query) ||
+                d.cnt.toLowerCase().includes(query) ||
+                d.mbu.toLowerCase().includes(query) ||
+                d.bol.toLowerCase().includes(query) ||
+                d.com.toLowerCase().includes(query)
+            );
+            renderTable(filtered);
+        }
+
+        renderTable(data);
+
+        // Carrier Chart
+        new Chart(document.getElementById('carrierChart'), {
+            type: 'bar',
+            data: {
+                labels: ['MAERSK (10 Contenedores / 11 Emb.)', 'CMA (3 Contenedores / 4 Emb.)'],
+                datasets: [
+                    { label: 'Unidades Totales', data: [55726, 24324], backgroundColor: '#cbd5e1', borderRadius: 6 },
+                    { label: 'Unidades Afectadas', data: [3854, 3663], backgroundColor: '#f97316', borderRadius: 6 }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { family: 'Inter', size: 11 } } } },
+                scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } }
+            }
+        });
+
+        // Status Chart
+        new Chart(document.getElementById('statusChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['+120d Defiba', 'Aprobado / Recupero', 'Bajo Volumen'],
+                datasets: [{
+                    data: [5039, 2170, 308],
+                    backgroundColor: ['#f43f5e', '#10b981', '#fbbf24'],
+                    borderWidth: 2,
+                    borderColor: '#ffffff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: { legend: { display: false } }
+            }
+        });
+    </script>
+</body>
+</html>
